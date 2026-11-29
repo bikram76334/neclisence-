@@ -1,0 +1,12 @@
+[
+  { "id": "c1", "chapter": "c-prog", "q": "Which operator is used to access the value stored at an address held by a pointer in C?", "options": ["&", "*", "->", "%"], "answer": 1, "explain": "The dereference operator * gives the value at the address stored in the pointer." },
+  { "id": "c2", "chapter": "c-prog", "q": "How many bytes does `int a[10];` occupy if an int is 4 bytes?", "options": ["10", "40", "4", "14"], "answer": 1, "explain": "10 elements x 4 bytes = 40 bytes." },
+  { "id": "c3", "chapter": "c-prog", "q": "Which loop in C always executes its body at least once?", "options": ["for", "while", "do-while", "None of these"], "answer": 2, "explain": "do-while checks the condition after the body runs." },
+  { "id": "c4", "chapter": "c-dsa", "q": "Which data structure follows the LIFO principle?", "options": ["Queue", "Stack", "Array", "Binary tree"], "answer": 1, "explain": "A stack removes the most recently added element first." },
+  { "id": "c5", "chapter": "c-dsa", "q": "What is the worst-case time complexity of binary search on a sorted array of n elements?", "options": ["O(n)", "O(log n)", "O(n log n)", "O(1)"], "answer": 1, "explain": "The search space halves at every step." },
+  { "id": "c6", "chapter": "c-dsa", "q": "An inorder traversal of a binary search tree produces keys in which order?", "options": ["Random", "Descending", "Ascending (sorted)", "Level by level"], "answer": 2, "explain": "Left, root, right visits smaller keys before larger ones." },
+  { "id": "c7", "chapter": "c-dbms", "q": "Which normal form removes partial dependency on a composite primary key?", "options": ["1NF", "2NF", "3NF", "BCNF"], "answer": 1, "explain": "2NF requires every non-key attribute to depend on the whole key." },
+  { "id": "c8", "chapter": "c-dbms", "q": "Which SQL clause filters groups created by GROUP BY?", "options": ["WHERE", "HAVING", "ORDER BY", "LIMIT"], "answer": 1, "explain": "HAVING applies conditions to aggregated groups; WHERE filters rows before grouping." },
+  { "id": "c9", "chapter": "c-net", "q": "At which OSI layer does the IP protocol operate?", "options": ["Data link", "Network", "Transport", "Session"], "answer": 1, "explain": "IP handles logical addressing and routing at the Network layer." },
+  { "id": "c10", "chapter": "c-net", "q": "What is the default port number of HTTPS?", "options": ["80", "21", "443", "25"], "answer": 2, "explain": "HTTP uses 80, FTP 21, SMTP 25, HTTPS 443." }
+]

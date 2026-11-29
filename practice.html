@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter quiz - NEC Prep Nepal</title>
+<link rel="stylesheet" href="/assets/style.css"></head><body>
+<div id="top"></div>
+<main class="wrap"><div class="cols">
+  <div><h1 style="margin-top:24px">Chapter quiz</h1><div class="panel" id="stage"></div></div>
+  <div id="side"></div>
+</div></main>
+<div id="bottom"></div>
+<script src="/assets/app.js"></script>
+<script>
+(async()=>{
+  const cfg=await getConfig(); shell("practice",cfg); $("#side").innerHTML=sideNotices(cfg);
+  const discs=await getDisciplines(); const stage=$("#stage");
+  let sel={disc:discs[0].id,chapter:"all",count:10};
+  const hash=location.hash.slice(1).split("/"); if(hash[0]&&discs.find(d=>d.id===hash[0])){sel.disc=hash[0]; if(hash[1]) sel.chapter=hash[1];}
+  else sel.disc=store.get("nec_disc",discs[0].id);
+
+  function setup(){
+    const d=discs.find(x=>x.id===sel.disc)||discs[0];
+    stage.innerHTML='<div class="form">'+
+      '<div><label for="d">Discipline</label><select id="d">'+discOptions(discs,sel.disc)+'</select></div>'+
+      '<div><label for="c">Chapter</label><select id="c"><option value="all">All chapters</option>'+d.chapters.map(c=>'<option value="'+c.id+'" '+(c.id===sel.chapter?"selected":"")+'>'+esc(c.title)+'</option>').join("")+'</select></div>'+
+      '<div><label for="n">Number of questions</label><input id="n" type="number" min="1" max="100" value="'+sel.count+'"></div></div>'+
+      '<button class="btn" id="go">Start quiz</button><p class="hint" id="msg" style="margin-top:12px"></p>';
+    $("#d").onchange=e=>{sel.disc=e.target.value;sel.chapter="all";store.set("nec_disc",sel.disc);setup()};
+    $("#c").onchange=e=>sel.chapter=e.target.value;
+    $("#n").oninput=e=>sel.count=+e.target.value||10;
+    $("#go").onclick=start;
+  }
+  async function start(){
+    const all=await getQuestions(sel.disc);
+    let pool=sel.chapter==="all"?all:all.filter(q=>q.chapter===sel.chapter);
+    if(!pool.length){$("#msg").textContent="No questions have been added for this selection yet.";return;}
+    run(shuffle(pool).slice(0,Math.max(1,sel.count)));
+  }
+  function run(qs){
+    let i=0,score=0,answers=[];
+    function show(){
+      const q=qs[i]; let picked=null,reveal=false;
+      stage.innerHTML='<div class="qtop"><span>Question '+(i+1)+' of '+qs.length+'</span><span>Correct so far: '+score+'</span></div><div class="bar"><i style="width:'+(i/qs.length*100)+'%"></i></div><div id="qb"></div><div id="fb"></div><div class="row" style="margin-top:14px"><button class="btn alt" id="quit">End quiz</button><button class="btn" id="next" hidden>'+(i===qs.length-1?"See result":"Next question")+'</button></div>';
+      const draw=()=>{$("#qb").innerHTML=renderQuestionBody(q,{picked,reveal});
+        $("#qb").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{ if(reveal) return; picked=+b.dataset.i; reveal=true; if(picked===q.answer) score++; answers.push({q,picked});
+          draw(); $("#fb").innerHTML='<div class="explain"><b>'+(picked===q.answer?"Correct.":"Correct answer: "+L[q.answer]+".")+'</b> '+esc(q.explain||"")+'</div>'; $("#next").hidden=false; $("#next").focus(); });};
+      draw();
+      $("#next").onclick=()=>{ i++; i<qs.length?show():finish(); };
+      $("#quit").onclick=()=>{ if(answers.length) finish(); else setup(); };
+    }
+    function finish(){
+      const total=answers.length, pct=total?Math.round(score/total*100):0;
+      const d=discs.find(x=>x.id===sel.disc), ch=d.chapters.find(c=>c.id===sel.chapter);
+      const h=store.get("nec_history",[]); h.push({date:Date.now(),label:"Quiz: "+d.name+" - "+(ch?ch.title:"All chapters"),correct:score,total,pct}); store.set("nec_history",h.slice(-20));
+      stage.innerHTML='<h2>Quiz finished</h2><p class="score">'+score+' / '+total+'</p><p class="'+(pct>=50?"good":"poor")+'">'+pct+'%</p>'+
+        '<h3>Review</h3>'+answers.map((a,n)=>'<details><summary>'+(n+1)+'. '+esc(a.q.q.slice(0,90))+(a.q.q.length>90?"...":"")+'</summary><div style="padding:12px 14px"><p>Your answer: <b class="'+(a.picked===a.q.answer?"good":"poor")+'">'+L[a.picked]+". "+esc(a.q.options[a.picked])+'</b></p><p>Correct answer: <b>'+L[a.q.answer]+". "+esc(a.q.options[a.q.answer])+'</b></p><p>'+esc(a.q.explain||"")+'</p></div></details>').join("")+
+        '<div class="row" style="margin-top:14px"><button class="btn" id="again">Practise again</button><a class="btn alt" href="/mock">Try a mock test</a></div>';
+      $("#again").onclick=setup;
+    }
+    show();
+  }
+  setup();
+})();
+</script>
+</body></html>

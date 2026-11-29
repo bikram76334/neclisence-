@@ -1,0 +1,13 @@
+{
+  "siteName": "NEC Prep Nepal",
+  "mock": {
+    "questions": 100,
+    "durationMinutes": 120,
+    "negativeMarking": 0
+  },
+  "notices": [
+    "Syllabus PDFs can be downloaded from the Syllabus page.",
+    "Chapter quizzes show the answer and explanation right after you pick an option.",
+    "Mock tests are timed. Your last 20 results are saved in this browser."
+  ]
+}

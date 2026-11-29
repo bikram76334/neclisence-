@@ -1,0 +1,6 @@
+[
+  { "id": "e1", "chapter": "e-circuit", "q": "What is the SI unit of capacitance?", "options": ["Henry", "Farad", "Ohm", "Weber"], "answer": 1, "explain": "Capacitance is measured in farads (F)." },
+  { "id": "e2", "chapter": "e-circuit", "q": "Which expression represents Ohm's law?", "options": ["V = I / R", "V = IR", "V = I²R", "V = R / I"], "answer": 1, "explain": "Voltage equals current times resistance." },
+  { "id": "e3", "chapter": "e-machine", "q": "A transformer works on the principle of:", "options": ["Self induction", "Mutual induction", "Electrostatic induction", "Hall effect"], "answer": 1, "explain": "A changing flux in the primary induces an EMF in the secondary through mutual induction." },
+  { "id": "e4", "chapter": "e-machine", "q": "What is the synchronous speed of a 4-pole machine on a 50 Hz supply?", "options": ["3000 rpm", "1500 rpm", "1000 rpm", "750 rpm"], "answer": 1, "explain": "Ns = 120f / P = 120 x 50 / 4 = 1500 rpm." }
+]

@@ -1,0 +1,6 @@
+{
+  "name": "nec-prep",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NEC license exam preparation site (static, no build step)"
+}

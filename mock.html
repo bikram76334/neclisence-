@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mock test - NEC Prep Nepal</title>
+<link rel="stylesheet" href="/assets/style.css"></head><body>
+<div id="top"></div>
+<main class="wrap"><div class="cols">
+  <div><h1 style="margin-top:24px">Full mock test</h1><div class="panel" id="stage"></div></div>
+  <div id="side"></div>
+</div></main>
+<div id="bottom"></div>
+<script src="/assets/app.js"></script>
+<script>
+(async()=>{
+  const cfg=await getConfig(); shell("mock",cfg);
+  const discs=await getDisciplines(); const stage=$("#stage"); const side=$("#side");
+  side.innerHTML=sideNotices(cfg);
+  let disc=store.get("nec_disc",discs[0].id), timerId=null;
+
+  function setup(){
+    clearInterval(timerId); side.innerHTML=sideNotices(cfg);
+    const m=cfg.mock;
+    stage.innerHTML='<div class="form"><div><label for="d">Discipline</label><select id="d">'+discOptions(discs,disc)+'</select></div>'+
+      '<div><label for="n">Questions</label><input id="n" type="number" min="5" max="200" value="'+m.questions+'"></div>'+
+      '<div><label for="t">Time (minutes)</label><input id="t" type="number" min="5" max="300" value="'+m.durationMinutes+'"></div></div>'+
+      '<p class="hint">Questions are drawn from every chapter, weighted by chapter weight in the data file. If fewer questions exist than you ask for, all available questions are used. Negative marking: '+(m.negativeMarking?m.negativeMarking+" per wrong answer":"none")+'.</p>'+
+      '<button class="btn red" id="go">Start mock test</button><p class="hint" id="msg" style="margin-top:12px"></p>';
+    $("#d").onchange=e=>{disc=e.target.value;store.set("nec_disc",disc)};
+    $("#go").onclick=async()=>{
+      const all=await getQuestions(disc);
+      if(!all.length){$("#msg").textContent="No questions have been added for this discipline yet.";return;}
+      const d=discs.find(x=>x.id===disc), want=Math.min(+$("#n").value||m.questions,all.length);
+      run(pick(all,d,want),(+$("#t").value||m.durationMinutes)*60,d);
+    };
+  }
+  function pick(all,d,want){
+    const w={}; d.chapters.forEach(c=>w[c.id]=c.weight||1);
+    const by={}; all.forEach(q=>(by[q.chapter]=by[q.chapter]||[]).push(q));
+    Object.keys(by).forEach(k=>by[k]=shuffle(by[k]));
+    const tw=Object.keys(by).reduce((s,k)=>s+(w[k]||1),0); let out=[];
+    Object.keys(by).forEach(k=>{ out=out.concat(by[k].splice(0,Math.max(1,Math.round(want*(w[k]||1)/tw)))); });
+    if(out.length<want){ out=out.concat(shuffle(Object.values(by).flat()).slice(0,want-out.length)); }
+    return shuffle(out).slice(0,want);
+  }
+  function run(qs,secs,d){
+    let i=0,left=secs; const ans=new Array(qs.length).fill(null), flag=new Array(qs.length).fill(false);
+    const fmt=s=>pad(Math.floor(s/3600))+":"+pad(Math.floor(s%3600/60))+":"+pad(s%60);
+    function paint(){
+      const q=qs[i];
+      stage.innerHTML='<div class="qtop"><span>Question '+(i+1)+' of '+qs.length+'</span><span class="timer" id="tm">'+fmt(left)+'</span></div><div class="bar"><i style="width:'+(ans.filter(a=>a!==null).length/qs.length*100)+'%"></i></div><div id="qb"></div>'+
+        '<div class="row" style="margin-top:14px"><button class="btn alt" id="prev" '+(i===0?"disabled":"")+'>Previous</button><button class="btn alt" id="fl">'+(flag[i]?"Remove flag":"Flag for review")+'</button><button class="btn alt" id="clr">Clear answer</button><button class="btn" id="nx" '+(i===qs.length-1?"disabled":"")+'>Next</button></div>';
+      $("#qb").innerHTML=renderQuestionBody(q,{picked:ans[i],reveal:false});
+      $("#qb").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{ans[i]=+b.dataset.i;paint()});
+      $("#prev").onclick=()=>{i--;paint()}; $("#nx").onclick=()=>{i++;paint()};
+      $("#fl").onclick=()=>{flag[i]=!flag[i];paint()}; $("#clr").onclick=()=>{ans[i]=null;paint()};
+      pal();
+    }
+    function pal(){
+      side.innerHTML='<div class="panel"><h3>Question palette</h3><div class="palette">'+qs.map((_,n)=>'<button data-n="'+n+'" class="'+(flag[n]?"flag":ans[n]!==null?"done":"")+(n===i?" cur":"")+'" aria-label="Question '+(n+1)+'">'+(n+1)+'</button>').join("")+'</div>'+
+        '<p class="hint" style="margin-top:10px">Blue: answered. Amber: flagged. White: not answered.</p><button class="btn red" id="sub" style="width:100%">Submit test</button></div>';
+      side.querySelectorAll(".palette button").forEach(b=>b.onclick=()=>{i=+b.dataset.n;paint()});
+      $("#sub").onclick=()=>{ const un=ans.filter(a=>a===null).length; if(!un||confirm(un+" question(s) are unanswered. Submit anyway?")) finish(); };
+    }
+    timerId=setInterval(()=>{ left--; const t=$("#tm"); if(t){t.textContent=fmt(Math.max(left,0)); t.classList.toggle("low",left<300);} if(left<=0){alert("Time is up. Your test will be submitted.");finish();} },1000);
+    function finish(){
+      clearInterval(timerId); side.innerHTML=sideNotices(cfg);
+      const neg=cfg.mock.negativeMarking||0; let correct=0,wrong=0; const chap={};
+      qs.forEach((q,n)=>{ const c=(d.chapters.find(x=>x.id===q.chapter)||{title:q.chapter}).title; chap[c]=chap[c]||{t:0,c:0}; chap[c].t++;
+        if(ans[n]===null) return; if(ans[n]===q.answer){correct++;chap[c].c++;} else wrong++; });
+      const marks=Math.max(0,correct-wrong*neg), pct=Math.round(correct/qs.length*100);
+      const h=store.get("nec_history",[]); h.push({date:Date.now(),label:"Mock: "+d.name,correct,total:qs.length,pct}); store.set("nec_history",h.slice(-20));
+      stage.innerHTML='<h2>Mock test result</h2><p class="score">'+correct+' / '+qs.length+'</p><p class="'+(pct>=50?"good":"poor")+'">'+pct+'% correct. Wrong: '+wrong+'. Unanswered: '+(qs.length-correct-wrong)+'.'+(neg?' Marks after negative marking: '+marks.toFixed(2)+'.':'')+'</p>'+
+        '<h3>Chapter-wise</h3><table><tr><th>Chapter</th><th>Correct</th><th>Accuracy</th></tr>'+Object.entries(chap).map(([k,v])=>{const p=Math.round(v.c/v.t*100);return '<tr><td>'+esc(k)+'</td><td>'+v.c+' / '+v.t+'</td><td class="'+(p>=50?"good":"poor")+'">'+p+'%</td></tr>';}).join("")+'</table>'+
+        '<h3 style="margin-top:20px">Review</h3>'+qs.map((q,n)=>{const ok=ans[n]===q.answer;return '<details><summary>'+(n+1)+'. '+esc(q.q.slice(0,90))+(q.q.length>90?"...":"")+'</summary><div style="padding:12px 14px"><p>Your answer: <b class="'+(ok?"good":"poor")+'">'+(ans[n]===null?"Not answered":L[ans[n]]+". "+esc(q.options[ans[n]]))+'</b></p><p>Correct answer: <b>'+L[q.answer]+". "+esc(q.options[q.answer])+'</b></p><p>'+esc(q.explain||"")+'</p></div></details>';}).join("")+
+        '<div class="row" style="margin-top:14px"><button class="btn" id="again">New mock test</button><a class="btn alt" href="/practice">Practise weak chapters</a></div>';
+      $("#again").onclick=setup;
+    }
+    paint();
+  }
+  setup();
+})();
+</script>
+</body></html>

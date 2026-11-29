@@ -1,0 +1,30 @@
+[
+  {
+    "id": "computer",
+    "name": "Computer Engineering",
+    "syllabusPdf": "",
+    "chapters": [
+      { "id": "c-prog", "title": "Programming Fundamentals (C)", "weight": 2, "topics": ["Data types, operators, expressions", "Control structures and loops", "Functions and recursion", "Arrays, strings, pointers", "Structures and file handling"] },
+      { "id": "c-dsa", "title": "Data Structures and Algorithms", "weight": 2, "topics": ["Stack, queue, linked list", "Trees and graphs", "Sorting and searching", "Complexity analysis"] },
+      { "id": "c-dbms", "title": "Database Management System", "weight": 1, "topics": ["ER model and relational model", "Normalization", "SQL", "Transactions and concurrency"] },
+      { "id": "c-net", "title": "Computer Networks", "weight": 1, "topics": ["OSI and TCP/IP models", "IP addressing and routing", "Transport and application protocols", "Network security basics"] }
+    ]
+  },
+  {
+    "id": "electrical",
+    "name": "Electrical Engineering",
+    "syllabusPdf": "",
+    "chapters": [
+      { "id": "e-circuit", "title": "Circuit Theory", "weight": 2, "topics": ["Ohm's and Kirchhoff's laws", "Network theorems", "AC circuits and resonance", "Transients"] },
+      { "id": "e-machine", "title": "Electrical Machines", "weight": 2, "topics": ["Transformers", "DC machines", "Induction motors", "Synchronous machines"] }
+    ]
+  },
+  { "id": "electronics", "name": "Electronics and Communication", "syllabusPdf": "", "chapters": [] },
+  { "id": "civil", "name": "Civil Engineering", "syllabusPdf": "", "chapters": [] },
+  { "id": "mechanical", "name": "Mechanical Engineering", "syllabusPdf": "", "chapters": [] },
+  { "id": "architecture", "name": "Architecture", "syllabusPdf": "", "chapters": [] },
+  { "id": "geomatics", "name": "Geomatics Engineering", "syllabusPdf": "", "chapters": [] },
+  { "id": "chemical", "name": "Chemical Engineering", "syllabusPdf": "", "chapters": [] },
+  { "id": "industrial", "name": "Industrial Engineering", "syllabusPdf": "", "chapters": [] },
+  { "id": "agriculture", "name": "Agricultural Engineering", "syllabusPdf": "", "chapters": [] }
+]

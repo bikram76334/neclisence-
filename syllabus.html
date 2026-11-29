@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Syllabus - NEC Prep Nepal</title>
+<link rel="stylesheet" href="/assets/style.css"></head><body>
+<div id="top"></div>
+<main class="wrap"><div class="cols">
+  <div>
+    <h1 style="margin-top:24px">Syllabus</h1>
+    <div class="panel">
+      <div class="form"><div><label for="disc">Discipline</label><select id="disc"></select></div>
+      <div><label for="find">Search topics</label><input id="find" type="search" placeholder="e.g. transformer, SQL"></div></div>
+      <div id="out"></div>
+    </div>
+  </div>
+  <div id="side"></div>
+</div></main>
+<div id="bottom"></div>
+<script src="/assets/app.js"></script>
+<script>
+(async()=>{
+  const cfg=await getConfig(); shell("syllabus",cfg); $("#side").innerHTML=sideNotices(cfg);
+  const discs=await getDisciplines();
+  const start=location.hash.slice(1)||store.get("nec_disc",discs[0].id);
+  $("#disc").innerHTML=discOptions(discs,start);
+  function draw(){
+    const d=discs.find(x=>x.id===$("#disc").value)||discs[0]; store.set("nec_disc",d.id); history.replaceState(null,"","#"+d.id);
+    const f=$("#find").value.trim().toLowerCase();
+    let html="<h2>"+esc(d.name)+"</h2>";
+    if(d.syllabusPdf) html+='<p><a class="btn alt" href="'+esc(d.syllabusPdf)+'" target="_blank" rel="noopener">Download syllabus PDF</a></p>';
+    if(!d.chapters.length){ html+='<div class="empty">The syllabus for this discipline has not been added yet.</div>'; }
+    else {
+      let n=0;
+      d.chapters.forEach((c,i)=>{
+        const topics=f?c.topics.filter(t=>t.toLowerCase().includes(f)||c.title.toLowerCase().includes(f)):c.topics;
+        if(!topics.length) return; n++;
+        html+='<details '+(f||i===0?"open":"")+'><summary>'+esc((i+1)+". "+c.title)+'</summary><ul>'+topics.map(t=>"<li>"+esc(t)+"</li>").join("")+'</ul>'+
+          '<p style="padding:0 14px 12px;margin:0"><a href="/practice#'+d.id+'/'+c.id+'">Practise this chapter</a></p></details>';
+      });
+      if(!n) html+='<div class="empty">No topic matches "'+esc(f)+'".</div>';
+    }
+    $("#out").innerHTML=html;
+  }
+  $("#disc").onchange=draw; $("#find").oninput=draw; draw();
+})();
+</script>
+</body></html>
