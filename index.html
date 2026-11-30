@@ -1,40 +1,29 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NEC Prep Nepal - License exam syllabus, chapter quizzes and mock tests</title>
-<meta name="description" content="Syllabus, chapter-wise MCQ practice and full mock tests for the Nepal Engineering Council license exam.">
-<link rel="stylesheet" href="/assets/style.css"></head><body>
-<div id="top"></div>
-<main class="wrap">
-  <section class="hero">
-    <p><span class="badge">Free</span>Syllabus, chapter quizzes and mock tests</p>
-    <h1>Prepare for the NEC license exam, chapter by chapter</h1>
-    <p>Read your discipline's syllabus, practise multiple-choice questions for each chapter, then sit a timed full-length mock test.</p>
-    <div class="row"><a class="btn" href="/practice">Start a chapter quiz</a><a class="btn alt" href="/mock">Take a mock test</a><a class="btn alt" href="/syllabus">Open syllabus</a></div>
-  </section>
-  <div class="cols">
-    <div>
-      <div class="panel flat">
-        <h2>What you can do here</h2>
-        <div class="feature">
-          <article><h3>Read the syllabus</h3><p>Every discipline's chapters and topics in one place, with a PDF download where available.</p></article>
-          <article><h3>Practise one chapter at a time</h3><p>Pick a chapter and get instant feedback with a short explanation after each answer.</p></article>
-          <article><h3>Sit a full mock test</h3><p>A timed paper drawn from all chapters of your discipline, with a question palette and a chapter-wise result.</p></article>
-        </div>
-      </div>
-      <div class="panel" id="progress"><h2>Your recent results</h2><p class="hint">Loading...</p></div>
-    </div>
-    <div id="side"></div>
-  </div>
-</main>
-<div id="bottom"></div>
-<script src="/assets/app.js"></script>
-<script>
-(async()=>{
-  const cfg=await getConfig(); shell("home",cfg); $("#side").innerHTML=sideNotices(cfg);
-  const h=store.get("nec_history",[]).slice().reverse().slice(0,5);
-  $("#progress").innerHTML="<h2>Your recent results</h2>"+(h.length?
-    "<table><tr><th>Date</th><th>Test</th><th>Score</th></tr>"+h.map(r=>"<tr><td>"+esc(new Date(r.date).toLocaleDateString())+"</td><td>"+esc(r.label)+"</td><td>"+r.correct+" / "+r.total+" ("+r.pct+"%)</td></tr>").join("")+"</table>"
-    :"<p class=\"hint\">No attempts yet. Your quiz and mock results will appear here.</p>");
-})();
-</script>
-</body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEC Prep Nepal - NEC license exam syllabus, theory and MCQs</title>
+<meta name="description" content="Computer Engineering syllabus, theory notes, chapter-wise MCQ quizzes and full mock tests for the Nepal Engineering Council license exam.">
+<meta name="theme-color" content="#0b3a82">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230b3a82'/%3E%3Crect y='54' width='64' height='10' fill='%23c8102e'/%3E%3Ctext x='32' y='42' font-size='36' font-family='Georgia,serif' font-weight='700' fill='white' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <button id="menu" class="menu-btn" aria-label="Open menu" aria-controls="side" aria-expanded="false">Menu</button>
+    <span class="topbar-title">NEC Prep Nepal</span>
+  </header>
+  <aside id="side" class="side" aria-label="Sidebar"></aside>
+  <div id="scrim" class="scrim"></div>
+  <main class="main">
+    <div id="view" class="page" tabindex="-1"></div>
+    <footer class="foot" id="foot"></footer>
+  </main>
+</div>
+<noscript><p style="padding:24px">This site needs JavaScript to show the syllabus and quizzes.</p></noscript>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
