@@ -385,4 +385,35 @@
   $("#scrim").onclick = closeMenu;
   window.addEventListener("hashchange", route);
   route();
+
+  /* ---------- owner link + email (added, no existing code changed) ---------- */
+  (function () {
+    var SITE = "https://www.bikramchapagain.com.np/";
+    var MAIL = "bikram204sharma@gmail.com";
+
+    var st = document.createElement("style");
+    st.textContent = ".side-f a,#foot a{color:inherit;text-decoration:underline}.side-f a:hover,#foot a:hover{text-decoration:none}";
+    document.head.appendChild(st);
+
+    function enhance(box, label) {
+      if (!box || box.querySelector(".owner-extra")) return;
+      var b = box.querySelector("b");
+      if (b && !b.querySelector("a")) {
+        b.innerHTML = '<a href="' + SITE + '" target="_blank" rel="noopener">' + b.innerHTML + "</a>";
+      }
+      var x = document.createElement("span");
+      x.className = "owner-extra";
+      x.innerHTML = label + '<a href="mailto:' + MAIL + '">' + MAIL + "</a>";
+      box.appendChild(x);
+    }
+
+    function run() {
+      enhance($(".side-f"), "<br>");
+      enhance($("#foot"), " Contact: ");
+    }
+
+    run();
+    /* the sidebar is re-rendered on every page change, so re-apply when it changes */
+    new MutationObserver(run).observe($("#side"), { childList: true, subtree: true });
+  })();
 })();
