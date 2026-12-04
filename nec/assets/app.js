@@ -417,3 +417,32 @@
     new MutationObserver(run).observe($("#side"), { childList: true, subtree: true });
   })();
 })();
+/* ---------- link back to the license chooser (added, no existing code changed) ---------- */
+(function () {
+  var side = document.getElementById("side");
+  if (!side) return;
+  var st = document.createElement("style");
+  st.textContent = ".side-top .back{display:block;margin:-4px 0 12px;font-size:.82rem;color:var(--muted);text-decoration:none}.side-top .back:hover{text-decoration:underline}";
+  document.head.appendChild(st);
+  function run() {
+    var top = side.querySelector(".side-top");
+    if (!top || top.querySelector(".back")) return;
+    var a = document.createElement("a");
+    a.className = "back"; a.href = "../"; a.textContent = "\u2190 All license exams";
+    top.insertBefore(a, top.firstChild);
+  }
+  run();
+  new MutationObserver(run).observe(side, { childList: true, subtree: true });
+})();
+
+/* ---------- fix: a link to the page you are already on did nothing (added) ---------- */
+/* e.g. "New mock test" on the result page points to #/mock, the same hash, so the browser never fires hashchange. */
+(function () {
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="#/"]') : null;
+    if (a && a.getAttribute("href") === location.hash) {
+      e.preventDefault();
+      window.dispatchEvent(new HashChangeEvent("hashchange"));
+    }
+  });
+})();

@@ -1,6 +1,6 @@
 {
-  "name": "nec-prep",
-  "version": "1.0.0",
+  "name": "license-prep-nepal",
+  "version": "2.0.0",
   "private": true,
-  "description": "NEC license exam preparation site (static, no build step)"
+  "description": "License Prep Nepal: Ma Vi Teacher License and NEC License exam preparation (static, no build step)"
 }

@@ -3,27 +3,109 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NEC Prep Nepal - NEC license exam syllabus, theory and MCQs</title>
-<meta name="description" content="Computer Engineering syllabus, theory notes, chapter-wise MCQ quizzes and full mock tests for the Nepal Engineering Council license exam.">
-<meta name="theme-color" content="#0b3a82">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230b3a82'/%3E%3Crect y='54' width='64' height='10' fill='%23c8102e'/%3E%3Ctext x='32' y='42' font-size='36' font-family='Georgia,serif' font-weight='700' fill='white' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/style.css">
+<title>License Prep Nepal - Ma Vi Teacher License and NEC License exam preparation</title>
+<meta name="description" content="Prepare for Nepal's license exams: the Ma Vi (secondary level) Teacher License and the NEC engineering license. Syllabus, MCQ practice and timed mock tests.">
+<meta name="theme-color" content="#17202e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='32' height='64' fill='%2317543a'/%3E%3Crect x='32' width='32' height='64' fill='%230b3a82'/%3E%3Crect y='54' width='64' height='10' fill='%23c8102e'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f5f7fa; --surface:#fff; --ink:#17202e; --muted:#5a6678; --line:#cdd5e0;
+  --green:#17543a; --green-d:#0f3b28; --blue:#0b3a82; --blue-d:#082c64; --red:#c8102e;
+  --sans:"Segoe UI","Noto Sans","Noto Sans Devanagari","Nirmala UI","Mangal","Helvetica Neue",Arial,sans-serif;
+  --serif:Georgia,"Noto Serif","Noto Serif Devanagari","Nirmala UI","Mangal","Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);min-height:100vh;display:flex;flex-direction:column}
+a{color:inherit}
+:focus-visible{outline:3px solid #f0a500;outline-offset:3px}
+.wrap{width:100%;max-width:1040px;margin:0 auto;padding:0 24px}
+
+header.top{padding:22px 0 0}
+.mark{display:inline-flex;align-items:center;gap:12px;text-decoration:none}
+.mark i{display:block;width:40px;height:40px;background:linear-gradient(90deg,var(--green) 50%,var(--blue) 50%);border-bottom:4px solid var(--red)}
+.mark b{font:700 1.2rem/1.1 var(--serif)}
+
+.intro{padding:44px 0 34px}
+.intro h1{font:700 clamp(2.2rem,6vw,3.6rem)/1.15 var(--serif);margin:0 0 .35em;letter-spacing:-.01em}
+.intro p{font-size:1.15rem;color:#33415a;max-width:46ch;margin:0}
+
+.choose{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding-bottom:44px}
+.door{display:flex;flex-direction:column;color:#fff;text-decoration:none;padding:30px 30px 26px;border-radius:6px;min-height:430px;border-bottom:6px solid var(--red)}
+.door.mavi{background:var(--green)}
+.door.mavi:hover{background:var(--green-d)}
+.door.nec{background:var(--blue)}
+.door.nec:hover{background:var(--blue-d)}
+.door .who{font-size:.92rem;opacity:.85;margin:0 0 14px}
+.door h2{font:700 clamp(1.7rem,4vw,2.3rem)/1.2 var(--serif);margin:0 0 8px}
+.door .deva{font:600 1.2rem/1.5 var(--serif);margin:0 0 16px;opacity:.95}
+.door .sub{font:500 1.05rem/1.4 var(--serif);margin:0 0 16px;opacity:.95}
+.door p.what{margin:0 0 20px;max-width:44ch}
+.door ul{list-style:none;margin:0 0 auto;padding:0;border-top:1px solid rgba(255,255,255,.35)}
+.door li{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.35);font-size:.97rem}
+.door .go{display:block;margin-top:26px;background:#fff;color:var(--ink);font-weight:700;text-align:center;padding:13px 16px;border-radius:4px}
+.door.mavi .go{color:var(--green-d)}
+.door.nec .go{color:var(--blue-d)}
+.door:hover .go{text-decoration:underline}
+
+.note{color:var(--muted);font-size:.95rem;padding-bottom:36px;max-width:70ch}
+
+footer{margin-top:auto;border-top:1px solid var(--line);padding:18px 0 26px;color:var(--muted);font-size:.85rem}
+footer a{text-decoration:underline}
+
+@media (max-width:760px){
+  .choose{grid-template-columns:1fr}
+  .door{min-height:0;padding:24px 22px 22px}
+  .intro{padding:30px 0 24px}
+}
+</style>
 </head>
 <body>
-<div class="app">
-  <header class="topbar">
-    <button id="menu" class="menu-btn" aria-label="Open menu" aria-controls="side" aria-expanded="false">Menu</button>
-    <span class="topbar-title">NEC Prep Nepal</span>
-  </header>
-  <aside id="side" class="side" aria-label="Sidebar"></aside>
-  <div id="scrim" class="scrim"></div>
-  <main class="main">
-    <div id="view" class="page" tabindex="-1"></div>
-    <footer class="foot" id="foot"></footer>
-  </main>
-</div>
-<noscript><p style="padding:24px">This site needs JavaScript to show the syllabus and quizzes.</p></noscript>
-<script src="assets/data.js"></script>
-<script src="assets/app.js"></script>
+<header class="top"><div class="wrap"><a class="mark" href="./" aria-label="License Prep Nepal home"><i aria-hidden="true"></i><b>License Prep Nepal</b></a></div></header>
+
+<main class="wrap">
+  <section class="intro">
+    <h1>Welcome to License Prep Nepal</h1>
+    <p>Choose the license exam you are preparing for. Each one is its own app with the official syllabus, practice questions and timed mock tests.</p>
+  </section>
+
+  <section class="choose" aria-label="Choose your license exam">
+    <a class="door mavi" href="mavi/">
+      <p class="who">Teacher Service Commission</p>
+      <h2>Ma Vi Teacher License</h2>
+      <p class="deva">माध्यमिक तह अध्यापन अनुमतिपत्र</p>
+      <p class="what">Written exam for the secondary level teaching license, on the 2078 syllabus. Study the 14 units, then practise on the official question pattern.</p>
+      <ul>
+        <li>50 MCQs, 2 marks each, 1 hour</li>
+        <li>Pass mark 50 out of 100</li>
+        <li>Syllabus and exam pattern ready, MCQs are being added</li>
+      </ul>
+      <span class="go">Open Ma Vi Teacher License</span>
+    </a>
+
+    <a class="door nec" href="nec/">
+      <p class="who">Nepal Engineering Council</p>
+      <h2>NEC License</h2>
+      <p class="sub">Engineering registration exam</p>
+      <p class="what">Computer Engineering is ready, with theory notes, chapter-wise MCQs that explain every answer, and a full timed mock test. Other disciplines will follow.</p>
+      <ul>
+        <li>10 chapters, 60 topics</li>
+        <li>Theory notes with diagrams</li>
+        <li>100-question mock test, 2 hours</li>
+      </ul>
+      <span class="go">Open NEC License</span>
+    </a>
+  </section>
+
+  <p class="note">Your quiz and mock results are saved in this browser, separately for each exam.</p>
+</main>
+
+<footer><div class="wrap" id="foot"></div></footer>
+<script>
+(function () {
+  var y = new Date().getFullYear();
+  document.getElementById("foot").innerHTML = "&copy; " + y + ' <b><a href="https://www.bikramchapagain.com.np/" target="_blank" rel="noopener">Bikram Chapagain</a></b>. All rights reserved. Independent practice site, not affiliated with the Teacher Service Commission or the Nepal Engineering Council. Always confirm syllabus and rules on official notices. Contact: <a href="mailto:bikram204sharma@gmail.com">bikram204sharma@gmail.com</a>';
+})();
+</script>
 </body>
 </html>
